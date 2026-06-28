@@ -9,6 +9,8 @@ export interface CrLegendPanelProps {
   onSelect?: (cr: keyof GruposDeMunicipios | null) => void;
   className?: string;
   variant?: 'list' | 'grid';
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
 }
 
 /** Legenda dos 15 Comandos Regionais. */
@@ -17,6 +19,8 @@ export function CrLegendPanel({
   onSelect,
   className = '',
   variant = 'list',
+  collapsed,
+  onToggleCollapsed,
 }: CrLegendPanelProps) {
   const items = useMemo(
     () =>
@@ -36,6 +40,8 @@ export function CrLegendPanel({
       onSelect={(id) => onSelect?.(id as keyof GruposDeMunicipios | null)}
       className={className}
       variant={variant}
+      collapsed={collapsed}
+      onToggleCollapsed={onToggleCollapsed}
     />
   );
 }

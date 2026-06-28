@@ -1,14 +1,11 @@
 import type { LatLngExpression } from 'leaflet';
-import { InteractiveMap, OsmTileLayer } from './lib';
+import { DEFAULT_BASEMAP_ID, STREET_LEVEL_MAX_ZOOM } from '../../config/arcgisBasemaps';
+import { InteractiveMap, MapBasemapLayer, MapZoomController } from './lib';
 import type { MapComponentProps } from '../../types/map';
 import { MtGeoChoroplethLayer } from './mt/MtGeoChoroplethLayer';
 
 const DEFAULT_CENTER: LatLngExpression = [-12.595, -55.746];
 
-/**
- * Mapa interativo de MT para páginas de módulo (substitui `MapaReal`).
- * Choropleth por CR + clique em município/grupo.
- */
 export function DashboardMap({
   center = DEFAULT_CENTER,
   zoom = 6,
@@ -18,12 +15,14 @@ export function DashboardMap({
     <InteractiveMap
       center={center as [number, number]}
       zoom={zoom}
+      maxZoom={STREET_LEVEL_MAX_ZOOM}
       height="100%"
       shell={false}
       className="h-full w-full rounded-xl overflow-hidden"
       scrollWheelZoom
     >
-      <OsmTileLayer />
+      <MapBasemapLayer basemapId={DEFAULT_BASEMAP_ID} />
+      <MapZoomController maxZoom={STREET_LEVEL_MAX_ZOOM} />
       <MtGeoChoroplethLayer onGroupChange={onGroupChange} />
     </InteractiveMap>
   );

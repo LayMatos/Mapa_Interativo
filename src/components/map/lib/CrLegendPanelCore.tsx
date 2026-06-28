@@ -15,6 +15,8 @@ export interface CrLegendPanelCoreProps {
   className?: string;
   /** `grid` = grade compacta (mobile); `list` = lista completa (desktop). */
   variant?: 'list' | 'grid';
+  collapsed?: boolean;
+  onToggleCollapsed?: () => void;
 }
 
 export function CrLegendPanelCore({
@@ -24,9 +26,26 @@ export function CrLegendPanelCore({
   title = 'Comandos Regionais',
   className = '',
   variant = 'list',
+  collapsed = false,
+  onToggleCollapsed,
 }: CrLegendPanelCoreProps) {
   if (variant === 'grid') {
     const selectedItem = items.find((item) => item.id === selectedId);
+
+    if (collapsed && onToggleCollapsed) {
+      return (
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          className={cn(
+            'w-full rounded-2xl border border-slate-200/90 bg-white/95 px-4 py-3 text-left text-sm font-semibold text-slate-800 shadow-sm dark:border-slate-600/80 dark:bg-slate-900/95 dark:text-slate-100',
+            className,
+          )}
+        >
+          Legenda CR {selectedItem ? `· ${selectedItem.label}` : ''} ▼
+        </button>
+      );
+    }
 
     return (
       <div
@@ -38,7 +57,18 @@ export function CrLegendPanelCore({
         aria-label="Legenda dos Comandos Regionais"
       >
         <div className="mb-4 space-y-1">
-          <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{title}</p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-bold text-slate-900 dark:text-slate-100">{title}</p>
+            {onToggleCollapsed ? (
+              <button
+                type="button"
+                onClick={onToggleCollapsed}
+                className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+              >
+                Recolher
+              </button>
+            ) : null}
+          </div>
           <p className="text-xs text-slate-500 dark:text-slate-400">
             Toque em um comando para filtrar o mapa
           </p>
@@ -123,19 +153,47 @@ export function CrLegendPanelCore({
     );
   }
 
-  return (
-    <div
-      className={cn(
-        'max-h-[min(52vh,420px)] w-[min(100%,300px)] overflow-y-auto rounded-xl border border-gray-200/90 bg-white/95 p-3 shadow-lg backdrop-blur-sm dark:border-slate-600 dark:bg-slate-900/95',
-        className,
-      )}
-      role="region"
-      aria-label="Legenda dos Comandos Regionais"
-    >
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
-        {title}
-      </p>
-      <ul className="space-y-1">
+  if (variant === 'list') {
+    if (collapsed && onToggleCollapsed) {
+      const selectedItem = items.find((item) => item.id === selectedId);
+      return (
+        <button
+          type="button"
+          onClick={onToggleCollapsed}
+          className={cn(
+            'w-full rounded-xl border border-slate-200/90 bg-white/95 px-3 py-2.5 text-left text-sm font-semibold text-slate-800 shadow-sm dark:border-slate-600/80 dark:bg-slate-900/95',
+            className,
+          )}
+        >
+          Legenda CR {selectedItem ? `· ${selectedItem.label}` : ''} ▼
+        </button>
+      );
+    }
+
+    return (
+      <div
+        className={cn(
+          'overflow-y-auto rounded-xl border border-gray-200/90 bg-white/95 p-3 shadow-md dark:border-slate-600 dark:bg-slate-900/95',
+          className,
+        )}
+        role="region"
+        aria-label="Legenda dos Comandos Regionais"
+      >
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
+            {title}
+          </p>
+          {onToggleCollapsed ? (
+            <button
+              type="button"
+              onClick={onToggleCollapsed}
+              className="text-[11px] font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+            >
+              Recolher
+            </button>
+          ) : null}
+        </div>
+        <ul className="space-y-0.5">
         {items.map((item) => {
           const isSelected = selectedId === item.id;
           return (
@@ -178,6 +236,9 @@ export function CrLegendPanelCore({
           Limpar seleção
         </button>
       ) : null}
-    </div>
-  );
+      </div>
+    );
+  }
+
+  return null;
 }

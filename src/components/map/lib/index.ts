@@ -1,5 +1,10 @@
 export { InteractiveMap } from './InteractiveMap';
 export type { InteractiveMapProps } from './InteractiveMap';
+export { MapBasemapLayer } from './MapBasemapLayer';
+export type { MapBasemapLayerProps } from './MapBasemapLayer';
+export { BasemapPanel } from './BasemapPanel';
+export type { BasemapPanelProps } from './BasemapPanel';
+export { MapZoomController } from './MapZoomController';
 export { OsmTileLayer } from './OsmTileLayer';
 export { GeoJsonLayer } from './GeoJsonLayer';
 export type { GeoJsonLayerProps, GeoFeature } from './GeoJsonLayer';

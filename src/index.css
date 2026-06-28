@@ -234,7 +234,109 @@
   color: rgba(226, 232, 240, 0.9) !important;
 }
 
-/* Remover seta do tooltip padrão do Leaflet */
+/* Popups de município (choropleth) */
+.leaflet-popup-pane .leaflet-popup.municipio-popup,
+.leaflet-popup-pane .leaflet-popup:has(.municipio-popup-content) {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 10000 !important;
+}
+
+.map-minimap-container {
+  width: 120px !important;
+  height: 90px !important;
+  border: 2px solid rgba(37, 99, 235, 0.85);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  margin-bottom: 28px !important;
+  margin-left: 4px !important;
+}
+
+.leaflet-control-fullscreen a {
+  background-color: #fff;
+  border-radius: 8px;
+}
+
+.dark .leaflet-control-fullscreen a {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+.leaflet-pseudo-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 99999 !important;
+}
+
+/* Marcador da localização do usuário */
+.user-location-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.user-location-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2563eb;
+  border: 2.5px solid #fff;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.dark .user-location-dot {
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+/* Marcadores A/B — medir entre pontos */
+.measure-route-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.measure-route-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes map-drawer-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.map-drawer-panel {
+  animation: map-drawer-up 0.28s ease-out;
+}
+
+/* Busca compacta ao lado dos zoom controls */
+.leaflet-top.leaflet-right {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 1024px) {
+  .leaflet-top.leaflet-right {
+    margin-top: 0.25rem;
+  }
+}
+
 .leaflet-tooltip-top:before,
 .leaflet-tooltip-bottom:before,
 .leaflet-tooltip-left:before,

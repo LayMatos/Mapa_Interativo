@@ -15,6 +15,7 @@ export interface GeoJsonLayerProps {
   onFeatureClick?: (feature: GeoFeature) => void;
   tooltipClassName?: string;
   getTooltipText?: (feature: GeoFeature) => string;
+  getPopupContent?: (feature: GeoFeature) => string | null;
 }
 
 export function GeoJsonLayer({
@@ -26,6 +27,7 @@ export function GeoJsonLayer({
   onFeatureClick,
   tooltipClassName = 'sms-tooltip',
   getTooltipText,
+  getPopupContent,
 }: GeoJsonLayerProps) {
   const mergedOnEachFeature = useMemo(() => {
     return (feature: GeoFeature, layer: Layer) => {
@@ -42,11 +44,16 @@ export function GeoJsonLayer({
         });
       }
 
+      const popupHtml = getPopupContent?.(feature);
+      if (popupHtml) {
+        layer.bindPopup(popupHtml, { className: 'municipio-popup', maxWidth: 280 });
+      }
+
       if (onFeatureClick) {
         layer.on('click', () => onFeatureClick(feature));
       }
     };
-  }, [getTooltipText, onEachFeature, onFeatureClick, tooltipClassName]);
+  }, [getTooltipText, getPopupContent, onEachFeature, onFeatureClick, tooltipClassName]);
 
   if (!enabled) return null;
 

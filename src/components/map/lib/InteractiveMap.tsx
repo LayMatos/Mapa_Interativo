@@ -7,6 +7,8 @@ import { InteractiveMapClient } from './InteractiveMapClient';
 export interface InteractiveMapProps {
   center: LatLngExpression;
   zoom?: number;
+  minZoom?: number;
+  maxZoom?: number;
   height?: string | number;
   className?: string;
   mapClassName?: string;
@@ -42,6 +44,8 @@ function MapPlaceholder({
 export function InteractiveMap({
   center,
   zoom = 6,
+  minZoom = 4,
+  maxZoom = 19,
   height = 'min-h-[440px] h-[70vh] max-h-[760px]',
   className = '',
   mapClassName = '',
@@ -68,6 +72,8 @@ export function InteractiveMap({
       <InteractiveMapClient
         center={center}
         zoom={zoom}
+        minZoom={minZoom}
+        maxZoom={maxZoom}
         scrollWheelZoom={scrollWheelZoom}
         mapClassName={mapClassName}
       >

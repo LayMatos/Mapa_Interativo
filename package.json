@@ -12,9 +12,14 @@
     "screenshots:mobile": "node scripts/capture-mobile-screenshot.mjs"
   },
   "dependencies": {
+    "@types/leaflet.markercluster": "^1.5.6",
     "axios": "^1.9.0",
     "esri-leaflet": "^3.0.19",
+    "html2canvas": "^1.4.1",
     "leaflet": "^1.9.0",
+    "leaflet.fullscreen": "^5.3.1",
+    "leaflet.heat": "^0.2.0",
+    "leaflet.markercluster": "^1.5.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-leaflet": "^4.2.1",

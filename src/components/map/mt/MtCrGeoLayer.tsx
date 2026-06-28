@@ -2,13 +2,17 @@ import { useCallback, useMemo } from 'react';
 import type { PathOptions } from 'leaflet';
 import { GeoJsonLayer, type GeoFeature } from '../lib';
 import geoDataMT from '../../../data/geo-MT.json';
+import { CR_SEDES } from '../../../constants/crSedes';
 import type { GeoData, GruposDeMunicipios } from '../../../types/map';
 import {
   getCRByMunicipio,
   getCRKeyByMunicipio,
+  getMunicipiosByCr,
   getMunicipiosPorCor,
   nomeMunicipiosCorreto,
 } from '../../../utils/mtGeo/mtMunicipioHelpers';
+import { municipioMatchesSearch } from '../../../utils/mtGeo/searchMunicipio';
+import { getTimelineOpacity, type TimelineYear } from '../../../config/mapFeatures';
 
 const geoData = geoDataMT as unknown as GeoData;
 
@@ -17,11 +21,31 @@ function resolveMunicipioName(feature: GeoFeature): string {
   return nomeMunicipiosCorreto[raw] ?? raw;
 }
 
+function buildPopupHtml(feature: GeoFeature): string {
+  const raw = feature.properties.name;
+  const nome = resolveMunicipioName(feature);
+  const cr = getCRByMunicipio(raw);
+  const crKey = getCRKeyByMunicipio(raw);
+  const sede = crKey ? CR_SEDES[crKey]?.cidade : '—';
+  const totalCr = crKey ? getMunicipiosByCr(crKey).length : 0;
+
+  return `
+    <div class="municipio-popup-content" style="padding: 14px 16px; min-width: 180px;">
+      <p style="margin:0 0 6px;font-size:15px;font-weight:700;color:#0f172a;">${nome}</p>
+      ${cr ? `<p style="margin:0 0 4px;font-size:12px;color:#475569;"><strong>${cr}</strong></p>` : ''}
+      <p style="margin:0 0 4px;font-size:11px;color:#64748b;">Sede regional: ${sede}</p>
+      ${crKey ? `<p style="margin:0;font-size:11px;color:#64748b;">${totalCr} municípios neste CR</p>` : ''}
+    </div>
+  `;
+}
+
 export interface MtCrGeoLayerProps {
   enabled?: boolean;
-  /** Destaca um CR (ex.: `CR_3`); demais municípios ficam esmaecidos. */
   selectedCr?: keyof GruposDeMunicipios | null;
   onCrSelect?: (cr: keyof GruposDeMunicipios | null) => void;
+  searchQuery?: string;
+  timelineYear?: TimelineYear;
+  spatialQueryCr?: keyof GruposDeMunicipios | null;
 }
 
 /** Choropleth de MT colorido por Comando Regional (dados em `grupodeMunicipios` + `geo-MT.json`). */
@@ -29,23 +53,32 @@ export function MtCrGeoLayer({
   enabled = true,
   selectedCr = null,
   onCrSelect,
+  searchQuery = '',
+  timelineYear,
+  spatialQueryCr = null,
 }: MtCrGeoLayerProps) {
+  const timelineOpacity = timelineYear ? getTimelineOpacity(timelineYear) : 0.7;
+
   const style = useCallback(
     (feature: GeoFeature): PathOptions => {
       const municipioNome = feature.properties.name;
       const fillColor = getMunicipiosPorCor(municipioNome);
       const crKey = getCRKeyByMunicipio(municipioNome);
       const isHighlighted = !selectedCr || crKey === selectedCr;
+      const matchesSearch = municipioMatchesSearch(municipioNome, searchQuery);
+      const inSpatialQuery = !spatialQueryCr || crKey === spatialQueryCr;
 
       return {
-        fillColor,
-        weight: isHighlighted ? 0.8 : 0.5,
-        opacity: isHighlighted ? 0.5 : 0.3,
-        color: '#000000',
-        fillOpacity: isHighlighted ? 0.7 : 0.25,
+        fillColor: matchesSearch ? fillColor : '#cbd5e1',
+        weight: matchesSearch && inSpatialQuery ? (isHighlighted ? 0.9 : 0.5) : 0.35,
+        opacity: matchesSearch ? (isHighlighted ? 0.55 : 0.3) : 0.2,
+        color: matchesSearch ? '#000000' : '#94a3b8',
+        fillOpacity: matchesSearch
+          ? (isHighlighted ? timelineOpacity : timelineOpacity * 0.35)
+          : 0.12,
       };
     },
-    [selectedCr],
+    [selectedCr, searchQuery, spatialQueryCr, timelineOpacity],
   );
 
   const getTooltipText = useCallback((feature: GeoFeature) => {
@@ -53,6 +86,8 @@ export function MtCrGeoLayer({
     const cr = getCRByMunicipio(feature.properties.name);
     return cr ? `${municipioNome} (${cr})` : municipioNome;
   }, []);
+
+  const getPopupContent = useCallback((feature: GeoFeature) => buildPopupHtml(feature), []);
 
   const onFeatureClick = useCallback(
     (feature: GeoFeature) => {
@@ -65,8 +100,8 @@ export function MtCrGeoLayer({
   );
 
   const layerKey = useMemo(
-    () => `mt-cr-${selectedCr ?? 'all'}-${enabled}`,
-    [selectedCr, enabled],
+    () => `mt-cr-${selectedCr ?? 'all'}-${searchQuery}-${timelineYear ?? 'x'}-${spatialQueryCr ?? 'all'}-${enabled}`,
+    [selectedCr, searchQuery, timelineYear, spatialQueryCr, enabled],
   );
 
   return (
@@ -76,6 +111,7 @@ export function MtCrGeoLayer({
       layerKey={layerKey}
       style={style}
       getTooltipText={getTooltipText}
+      getPopupContent={getPopupContent}
       onFeatureClick={onCrSelect ? onFeatureClick : undefined}
       tooltipClassName="sms-tooltip"
     />

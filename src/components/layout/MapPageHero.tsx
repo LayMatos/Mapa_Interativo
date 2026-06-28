@@ -50,8 +50,10 @@ export function MapPageHero({
             Comandos Regionais
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-400 sm:text-base">
-            Explore os municípios por Comando Regional. Clique no mapa, na legenda ou use o painel de
-            camadas para alternar visualizações.
+            Use a <strong className="font-semibold text-slate-700 dark:text-slate-300">busca no mapa</strong> para
+            ir a um município, abra <strong className="font-semibold text-slate-700 dark:text-slate-300">Controles</strong>{' '}
+            para camadas e ferramentas, e toque na <strong className="font-semibold text-slate-700 dark:text-slate-300">legenda</strong>{' '}
+            para filtrar por Comando Regional.
           </p>
         </div>
 
@@ -82,6 +84,21 @@ export function MapPageHero({
             </>
           )}
         </div>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2 border-t border-slate-200/80 pt-4 dark:border-slate-700/80">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-[10px] font-bold text-white">1</span>
+          Buscar município no mapa
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-[10px] font-bold text-white">2</span>
+          Controles → camadas e ferramentas
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-600 text-[10px] font-bold text-white">3</span>
+          Legenda → filtrar por CR
+        </span>
       </div>
     </section>
   );

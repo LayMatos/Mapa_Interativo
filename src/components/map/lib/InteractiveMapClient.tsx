@@ -6,6 +6,8 @@ import { cn } from '../../../lib/cn';
 export interface InteractiveMapClientProps {
   center: LatLngExpression;
   zoom?: number;
+  minZoom?: number;
+  maxZoom?: number;
   scrollWheelZoom?: boolean;
   mapClassName?: string;
   children?: ReactNode;
@@ -14,6 +16,8 @@ export interface InteractiveMapClientProps {
 export function InteractiveMapClient({
   center,
   zoom = 6,
+  minZoom = 4,
+  maxZoom = 19,
   scrollWheelZoom = true,
   mapClassName = '',
   children,
@@ -23,6 +27,8 @@ export function InteractiveMapClient({
       key="interactive-map"
       center={center}
       zoom={zoom}
+      minZoom={minZoom}
+      maxZoom={maxZoom}
       className={cn('z-0 h-full w-full rounded-lg', mapClassName)}
       style={{ height: '100%', width: '100%' }}
       scrollWheelZoom={scrollWheelZoom}

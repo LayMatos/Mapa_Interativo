@@ -78,9 +78,11 @@ export function MapLayerPanel({
         role="region"
         aria-label={ariaLabel}
       >
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
-          {title}
-        </p>
+        {title ? (
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
+            {title}
+          </p>
+        ) : null}
         <div className="flex gap-2 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {layers.map((layer) => (
             <LayerChip key={layer.id} {...layer} />
@@ -99,9 +101,11 @@ export function MapLayerPanel({
       role="region"
       aria-label={ariaLabel}
     >
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
-        {title}
-      </p>
+      {title ? (
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-primary-700 dark:text-primary-300">
+          {title}
+        </p>
+      ) : null}
       <div className="space-y-2">
         {layers.map((layer) => (
           <LayerToggleRow key={layer.id} {...layer} />
